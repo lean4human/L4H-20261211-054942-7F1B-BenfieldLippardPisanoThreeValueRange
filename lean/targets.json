@@ -24,6 +24,30 @@
           "value": "该猜想试图刻画一类二阶整数递推数列的最短 Pisano 周期零项计数的完整值域，纳入最终周期数列。它要求对每个固定的参数对既限制可能的计数，也保证规定的每个计数均能取到。"
         }
       },
+      "review": {
+        "boundary_cases": "The second coefficient can be a unit or a nonunit modulo the chosen modulus, subject to the two exclusions on its integer value. The counted block includes the first index and excludes its translate by the period. A block with no zero residue has count zero.",
+        "correspondence": {
+          "conclusion": "The equality requires that every modulus produce one of the three specified counts, and that each of those counts be attained for the same fixed coefficient pair.",
+          "correspondence": "The Lean target uses an integer recurrence, congruence in a residue ring, minimality among positive eventual periods, and the cardinality of a half-open block filtered for zero residues.",
+          "definitions": "Page fourteen gives the initial values and binary recurrence. Page one defines the shortest period and order, and page fifteen supplies the zero convention on a periodic tail.",
+          "hypotheses": "Both coefficients are integers. The second is neither one nor minus one, and the absolute value of the first exceeds the absolute value of the second by one.",
+          "reviewer": "site-review-1xMofugMfm2Y0JPqn6eAHWgZRMu1pz46Dz_em4gsLHk",
+          "scope": "The authors list the fifth clause separately from the sixth clause and the infinite-fiber conjecture. This target preserves the explicit fifth-clause conditions as printed, including their overlap with earlier clauses.",
+          "source_statement": "The fifth clause of Conjecture Five dot Three, printed on page fifteen of the revised paper, states that the range over moduli greater than one is exactly zero, one, and two for each fixed qualifying recurrence."
+        },
+        "dependencies": "The target uses Mathlib residue rings, finite intervals, filtering, cardinality, natural absolute values, and set equality. The later disproof is an external citation rather than part of the target.",
+        "domains": "The coefficients are integers. Indices, starting positions, periods, and counts are natural numbers. Natural moduli strictly greater than one represent precisely the allowed integer moduli.",
+        "evidence": {
+          "audit_sha256": "9d770d096a1ef0c025ec885d9924072f93bbc50bb8db3e2dc972fcccb4e36525",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ab9af85ad9dd1db9db43d3f68ea3c89c1d5dca5ebf209c550617ee5876f8e58b"
+        },
+        "nonvacuity": "The third and second positive integers form a permitted pair, and an eventual period exists for every allowed modulus because the recurrence evolves deterministically on a finite set of adjacent residue pairs.",
+        "preparer": "site-publication-bc578e5ae980238786f6865bd712f91ff29ed727",
+        "reviewer": "site-review-1xMofugMfm2Y0JPqn6eAHWgZRMu1pz46Dz_em4gsLHk",
+        "source_sha256": "8b92106cf440b6e5de772330836aff423df2cf93bf7d93e1c7145c7905b64964",
+        "target_digest": "8385642eecf09bba9be037efad4eeca8d621ac86ad04315921fdbc44898aa458"
+      },
       "source": {
         "authors": [
           "Brennan Benfield",
@@ -35,7 +59,7 @@
         "revision": "bc578e5ae980238786f6865bd712f91ff29ed727",
         "sha256": "8b92106cf440b6e5de772330836aff423df2cf93bf7d93e1c7145c7905b64964"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8385642eecf09bba9be037efad4eeca8d621ac86ad04315921fdbc44898aa458"
     }
   }
