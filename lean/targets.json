@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-054942-7F1B-BenfieldLippardPisanoThreeValueRange",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each fixed pair of integers $a,b$ with $b\\ne 1$, $b\\ne -1$ and $|a|-|b|=1$, define the $(a,b)$-Fibonacci sequence by\n$$F_0=0,\\qquad F_1=1,\\qquad F_{n+2}=aF_{n+1}+bF_n\\quad(n\\ge 0).$$\n\nFor every integer modulus $m>1$, write $p_m$ for the least positive integer $p$ for which there exists a nonnegative integer $s$ satisfying\n$$F_{n+p}\\equiv F_n\\pmod m\\qquad\\text{for every }n\\ge s.$$\nFor any such starting index $s$ for the least period, define the order\n$$\\omega_{a,b}(m)=\\#\\{n\\in\\mathbb{Z}_{\\ge 0}:s\\le n<s+p_m,\\ m\\mid F_n\\}.$$\nThis count is independent of the valid starting index and equals zero if the periodic tail contains no multiples of $m$.\n\nBenfield and Lippard conjecture that for every fixed pair satisfying the stated hypotheses, the range over all moduli is exactly\n$$\\{\\omega_{a,b}(m):m\\in\\mathbb{Z},\\ m>1\\}=\\{0,1,2\\}.$$\nThus every order would belong to this three-element set and each of the three values would be attained for some modulus for that same parameter pair.",
+          "title": "Benfield–Lippard Conjecture on the Three-Value Range of Pisano Zero Counts",
+          "value": "The conjecture seeks to classify the full range of zero counts in shortest Pisano cycles for a specified family of two-term integer recurrences, including eventually periodic sequences. It asks for both a uniform restriction on the possible counts and attainment of each prescribed count for every fixed parameter pair."
+        },
+        "zh": {
+          "statement": "对任意固定的整数对 $a,b$，满足 $b\\ne 1$、$b\\ne -1$ 及 $|a|-|b|=1$，定义 $(a,b)$-Fibonacci 数列\n$$F_0=0,\\qquad F_1=1,\\qquad F_{n+2}=aF_{n+1}+bF_n\\quad(n\\ge 0).$$\n\n对每个整数模数 $m>1$，令 $p_m$ 为使得存在非负整数 $s$ 满足\n$$F_{n+p}\\equiv F_n\\pmod m\\qquad\\text{对所有 }n\\ge s$$\n的最小正整数 $p$。对最短周期的任意有效起点 $s$，定义该模数的阶为\n$$\\omega_{a,b}(m)=\\#\\{n\\in\\mathbb{Z}_{\\ge 0}:s\\le n<s+p_m,\\ m\\mid F_n\\}.$$\n计数与有效起点无关。若最终周期不包含 $m$ 的任何倍数，则计数为零。\n\nBenfield 与 Lippard 猜想，对每个满足上述条件的固定参数对，遍历全部模数所得的值域恰为\n$$\\{\\omega_{a,b}(m):m\\in\\mathbb{Z},\\ m>1\\}=\\{0,1,2\\}.$$\n这同时断言每个模数的阶都属于该三元素集合，并且同一参数对下三个值各自都能由某个模数取到。",
+          "title": "Benfield–Lippard 关于 Pisano 周期零项计数三值值域的猜想",
+          "value": "该猜想试图刻画一类二阶整数递推数列的最短 Pisano 周期零项计数的完整值域，纳入最终周期数列。它要求对每个固定的参数对既限制可能的计数，也保证规定的每个计数均能取到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Brennan Benfield",
+          "Oliver Lippard"
+        ],
+        "locator": "Section Five, printed page fifteen, Conjecture Five dot Three, fifth clause. Definitions on printed pages one, fourteen and fifteen.",
+        "path": "README.md",
+        "prior_credit": "Brennan Benfield and Oliver Lippard proposed the conjecture. The Trureturing team formally refuted the inclusion asserted by the fifth clause in the case of an invertible second parameter, using first parameter three, second parameter two and modulus thirteen. That counterexample refutes the full range equality.",
+        "revision": "bc578e5ae980238786f6865bd712f91ff29ed727",
+        "sha256": "8b92106cf440b6e5de772330836aff423df2cf93bf7d93e1c7145c7905b64964"
+      },
+      "state": "preparing",
+      "target_digest": "8385642eecf09bba9be037efad4eeca8d621ac86ad04315921fdbc44898aa458"
+    }
+  }
 }
