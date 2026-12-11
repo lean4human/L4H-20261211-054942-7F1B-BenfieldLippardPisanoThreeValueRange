@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each fixed pair of integers $a,b$ with $b\\ne 1$, $b\\ne -1$ and $|a|-|b|=1$",
+      "id": "parameter-scope",
+      "lean_fragment": "∀ a b : ℤ, b ≠ 1 → b ≠ -1 → a.natAbs = b.natAbs + 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$F_0=0,\\qquad F_1=1,\\qquad F_{n+2}=aF_{n+1}+bF_n\\quad(n\\ge 0).$$",
+      "id": "initial-values-and-recurrence",
+      "lean_fragment": "def pisanoFib (a b : ℤ) : ℕ → ℤ\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => a * pisanoFib a b (n + 1) + b * pisanoFib a b n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer modulus $m>1$, write $p_m$ for the least positive integer $p$ for which there exists a nonnegative integer $s$ satisfying\n$$F_{n+p}\\equiv F_n\\pmod m\\qquad\\text{for every }n\\ge s.$$",
+      "id": "shortest-eventual-period",
+      "lean_fragment": "def pisanoTailPeriod (a b : ℤ) (m start period : ℕ) : Prop :=\n  ∀ n : ℕ, start ≤ n →\n    (pisanoFib a b (n + period) : ZMod m) = (pisanoFib a b n : ZMod m)\n\ndef pisanoLeastEventualPeriod (a b : ℤ) (m period : ℕ) : Prop :=\n  0 < period ∧\n    (∃ start : ℕ, pisanoTailPeriod a b m start period) ∧\n    (∀ other : ℕ, 0 < other →\n      (∃ start : ℕ, pisanoTailPeriod a b m start other) → period ≤ other)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any such starting index $s$ for the least period, define the order\n$$\\omega_{a,b}(m)=\\#\\{n\\in\\mathbb{Z}_{\\ge 0}:s\\le n<s+p_m,\\ m\\mid F_n\\}.$$\nThis count is independent of the valid starting index and equals zero if the periodic tail contains no multiples of $m$.",
+      "id": "period-zero-count",
+      "lean_fragment": "def pisanoZeroCount (a b : ℤ) (m start period : ℕ) : ℕ :=\n  ((Finset.Ico start (start + period)).filter\n    fun n => (pisanoFib a b n : ZMod m) = 0).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Benfield and Lippard conjecture that for every fixed pair satisfying the stated hypotheses, the range over all moduli is exactly\n$$\\{\\omega_{a,b}(m):m\\in\\mathbb{Z},\\ m>1\\}=\\{0,1,2\\}.$$\nThus every order would belong to this three-element set and each of the three values would be attained for some modulus for that same parameter pair.",
+      "id": "full-range-equality",
+      "lean_fragment": "{k : ℕ | ∃ m start period : ℕ,\n      1 < m ∧ pisanoLeastEventualPeriod a b m period ∧\n      pisanoTailPeriod a b m start period ∧ pisanoZeroCount a b m start period = k}\n      = ({0, 1, 2} : Set ℕ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bc578e5ae980238786f6865bd712f91ff29ed727",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition captures the printed fifth clause, including all integer moduli greater than one, the shortest eventual period, the count in one period, and equality with the three-element set consisting of zero, one, and two.",
+      "credit": "Brennan Benfield and Oliver Lippard stated the conjecture in their paper on zeros in Pisano periods. The Trureturing team refuted the asserted inclusion by formally verifying a counterexample with first coefficient three, second coefficient two, and modulus thirteen.",
+      "motivation": "Counting zero residues in the shortest eventual Pisano cycle measures how often a binary recurrence hits a multiple of the modulus. Benfield and Lippard asked for the entire range of these counts as the modulus varies for each fixed pair of recurrence coefficients.",
+      "statement": "For each fixed pair of integers $a,b$ with $b\\ne 1$, $b\\ne -1$ and $|a|-|b|=1$, define the $(a,b)$-Fibonacci sequence by\n$$F_0=0,\\qquad F_1=1,\\qquad F_{n+2}=aF_{n+1}+bF_n\\quad(n\\ge 0).$$\n\nFor every integer modulus $m>1$, write $p_m$ for the least positive integer $p$ for which there exists a nonnegative integer $s$ satisfying\n$$F_{n+p}\\equiv F_n\\pmod m\\qquad\\text{for every }n\\ge s.$$\nFor any such starting index $s$ for the least period, define the order\n$$\\omega_{a,b}(m)=\\#\\{n\\in\\mathbb{Z}_{\\ge 0}:s\\le n<s+p_m,\\ m\\mid F_n\\}.$$\nThis count is independent of the valid starting index and equals zero if the periodic tail contains no multiples of $m$.\n\nBenfield and Lippard conjecture that for every fixed pair satisfying the stated hypotheses, the range over all moduli is exactly\n$$\\{\\omega_{a,b}(m):m\\in\\mathbb{Z},\\ m>1\\}=\\{0,1,2\\}.$$\nThus every order would belong to this three-element set and each of the three values would be attained for some modulus for that same parameter pair.",
+      "title": "Benfield–Lippard Conjecture on the Three-Value Range of Pisano Zero Counts"
+    },
+    "zh": {
+      "contribution": "Lean 命题忠实表达原文第五项，允许所有大于一的整数模数，按最短最终周期计数，并断言所得值域恰好由零、一和二组成。",
+      "credit": "Brennan Benfield 和 Oliver Lippard 在研究 Pisano 周期零项的论文中提出该猜想。Trureturing 团队形式化核实了第一系数为三、第二系数为二、模数为十三的反例，从而否证了猜想中的值域包含断言。",
+      "motivation": "最短最终 Pisano 周期中的零余项数反映了二阶递推数列在周期内命中模数倍数的次数。Benfield 和 Lippard 提出，对每个固定的递推系数对，遍历模数后应得到一个确定的完整值域。",
+      "statement": "对任意固定的整数对 $a,b$，满足 $b\\ne 1$、$b\\ne -1$ 及 $|a|-|b|=1$，定义 $(a,b)$-Fibonacci 数列\n$$F_0=0,\\qquad F_1=1,\\qquad F_{n+2}=aF_{n+1}+bF_n\\quad(n\\ge 0).$$\n\n对每个整数模数 $m>1$，令 $p_m$ 为使得存在非负整数 $s$ 满足\n$$F_{n+p}\\equiv F_n\\pmod m\\qquad\\text{对所有 }n\\ge s$$\n的最小正整数 $p$。对最短周期的任意有效起点 $s$，定义该模数的阶为\n$$\\omega_{a,b}(m)=\\#\\{n\\in\\mathbb{Z}_{\\ge 0}:s\\le n<s+p_m,\\ m\\mid F_n\\}.$$\n计数与有效起点无关。若最终周期不包含 $m$ 的任何倍数，则计数为零。\n\nBenfield 与 Lippard 猜想，对每个满足上述条件的固定参数对，遍历全部模数所得的值域恰为\n$$\\{\\omega_{a,b}(m):m\\in\\mathbb{Z},\\ m>1\\}=\\{0,1,2\\}.$$\n这同时断言每个模数的阶都属于该三元素集合，并且同一参数对下三个值各自都能由某个模数取到。",
+      "title": "Benfield–Lippard 关于 Pisano 周期零项计数三值值域的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-054942-7F1B-BenfieldLippardPisanoThreeValueRange",
+  "review_scope": {
+    "boundary_cases": "The second coefficient can be a unit or a nonunit modulo the chosen modulus, subject to the two exclusions on its integer value. The counted block includes the first index and excludes its translate by the period. A block with no zero residue has count zero.",
+    "correspondence": {
+      "conclusion": "The equality requires that every modulus produce one of the three specified counts, and that each of those counts be attained for the same fixed coefficient pair.",
+      "correspondence": "The Lean target uses an integer recurrence, congruence in a residue ring, minimality among positive eventual periods, and the cardinality of a half-open block filtered for zero residues.",
+      "definitions": "Page fourteen gives the initial values and binary recurrence. Page one defines the shortest period and order, and page fifteen supplies the zero convention on a periodic tail.",
+      "hypotheses": "Both coefficients are integers. The second is neither one nor minus one, and the absolute value of the first exceeds the absolute value of the second by one.",
+      "reviewer": "site-review-1xMofugMfm2Y0JPqn6eAHWgZRMu1pz46Dz_em4gsLHk",
+      "scope": "The authors list the fifth clause separately from the sixth clause and the infinite-fiber conjecture. This target preserves the explicit fifth-clause conditions as printed, including their overlap with earlier clauses.",
+      "source_statement": "The fifth clause of Conjecture Five dot Three, printed on page fifteen of the revised paper, states that the range over moduli greater than one is exactly zero, one, and two for each fixed qualifying recurrence."
+    },
+    "dependencies": "The target uses Mathlib residue rings, finite intervals, filtering, cardinality, natural absolute values, and set equality. The later disproof is an external citation rather than part of the target.",
+    "domains": "The coefficients are integers. Indices, starting positions, periods, and counts are natural numbers. Natural moduli strictly greater than one represent precisely the allowed integer moduli.",
+    "nonvacuity": "The third and second positive integers form a permitted pair, and an eventual period exists for every allowed modulus because the recurrence evolves deterministically on a finite set of adjacent residue pairs.",
+    "preparer": "site-publication-bc578e5ae980238786f6865bd712f91ff29ed727",
+    "reviewer": "site-review-1xMofugMfm2Y0JPqn6eAHWgZRMu1pz46Dz_em4gsLHk",
+    "source_sha256": "8b92106cf440b6e5de772330836aff423df2cf93bf7d93e1c7145c7905b64964",
+    "target_digest": "8385642eecf09bba9be037efad4eeca8d621ac86ad04315921fdbc44898aa458"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Brennan Benfield",
+      "Oliver Lippard"
+    ],
+    "locator": "Section Five, printed page fifteen, Conjecture Five dot Three, fifth clause. Definitions on printed pages one, fourteen and fifteen.",
+    "path": "README.md",
+    "prior_credit": "Brennan Benfield and Oliver Lippard proposed the conjecture. The Trureturing team formally refuted the inclusion asserted by the fifth clause in the case of an invertible second parameter, using first parameter three, second parameter two and modulus thirteen. That counterexample refutes the full range equality.",
+    "revision": "bc578e5ae980238786f6865bd712f91ff29ed727",
+    "sha256": "8b92106cf440b6e5de772330836aff423df2cf93bf7d93e1c7145c7905b64964"
+  },
+  "source_digest": "8b92106cf440b6e5de772330836aff423df2cf93bf7d93e1c7145c7905b64964",
+  "sources": {
+    "README.md": {
+      "sha256": "8b92106cf440b6e5de772330836aff423df2cf93bf7d93e1c7145c7905b64964"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef pisanoFib (a b : ℤ) : ℕ → ℤ\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => a * pisanoFib a b (n + 1) + b * pisanoFib a b n\n\ndef pisanoTailPeriod (a b : ℤ) (m start period : ℕ) : Prop :=\n  ∀ n : ℕ, start ≤ n →\n    (pisanoFib a b (n + period) : ZMod m) = (pisanoFib a b n : ZMod m)\n\ndef pisanoLeastEventualPeriod (a b : ℤ) (m period : ℕ) : Prop :=\n  0 < period ∧\n    (∃ start : ℕ, pisanoTailPeriod a b m start period) ∧\n    (∀ other : ℕ, 0 < other →\n      (∃ start : ℕ, pisanoTailPeriod a b m start other) → period ≤ other)\n\ndef pisanoZeroCount (a b : ℤ) (m start period : ℕ) : ℕ :=\n  ((Finset.Ico start (start + period)).filter\n    fun n => (pisanoFib a b n : ZMod m) = 0).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ a b : ℤ, b ≠ 1 → b ≠ -1 → a.natAbs = b.natAbs + 1 →\n    {k : ℕ | ∃ m start period : ℕ,\n      1 < m ∧ pisanoLeastEventualPeriod a b m period ∧\n      pisanoTailPeriod a b m start period ∧ pisanoZeroCount a b m start period = k}\n      = ({0, 1, 2} : Set ℕ)\n",
+    "state": "preparing",
+    "target_digest": "8385642eecf09bba9be037efad4eeca8d621ac86ad04315921fdbc44898aa458"
+  },
+  "target_id": "proposition"
+}

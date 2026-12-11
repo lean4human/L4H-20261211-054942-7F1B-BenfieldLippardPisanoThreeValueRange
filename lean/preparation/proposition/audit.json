@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The printed clauses overlap at first coefficient one or minus one and second coefficient zero. These pairs remain in the literal fifth clause.",
+      "clause": "parameter-scope",
+      "conclusion": "Every parameter pair satisfying those conditions is subject to the entire range equality later in the proposition.",
+      "definitions": "Natural absolute values are integer magnitudes. Expressing the first as the second plus one gives the printed signed difference.",
+      "dependencies": "This clause uses only integer quantification, natural absolute value, and propositions for equality and inequality.",
+      "hypotheses": "The two inequalities exclude both unit integer values of the second coefficient. The absolute value difference is directed from the first coefficient to the second.",
+      "nonvacuity": "The pair with first coefficient three and second coefficient two meets the absolute value difference and both exclusions.",
+      "quantifiers": "The leading universal quantifiers choose a pair of integers before the modulus and count witnesses are considered.",
+      "scope_and_credit": "The parameter region comes directly from the fifth clause of Benfield and Lippard on printed page fifteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indices zero and one have their own clauses. The first recursive call uses those terms to compute the index-two value.",
+      "clause": "initial-values-and-recurrence",
+      "conclusion": "Shifting the displayed paper index by two gives the recursive equation in Lean with the same coefficient order and signs.",
+      "definitions": "The first two values are zero and one. Each subsequent term adds the first coefficient times the preceding term to the second coefficient times the term before that.",
+      "dependencies": "The definition uses natural indices and integer addition and multiplication. Reduction modulo the modulus occurs in the subsequent definitions.",
+      "hypotheses": "The recurrence is defined for integer coefficients in general. The restrictions of the source are applied only to the conjecture.",
+      "nonvacuity": "Both recursive calls are at smaller indices, so the initial values determine a sequence for every permitted pair.",
+      "quantifiers": "Each pair defines an integer-valued sequence for all natural indices. The recursive clause applies at every index from two onward.",
+      "scope_and_credit": "The recurrence and initial conditions are from the introduction to Section Five on printed page fourteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition permits a positive transient and includes index zero whenever the recurrence is periodic from its beginning. A period of zero is excluded.",
+      "clause": "shortest-eventual-period",
+      "conclusion": "The definition singles out the least positive eventual shift, and the range separately requires the chosen start to make that very shift valid.",
+      "definitions": "Equality in the residue ring expresses congruence modulo the given modulus. Positivity, existence of a valid start, and the comparison against all such periods specify the shortest eventual period.",
+      "dependencies": "This obligation uses the recurrence, integer casts to the residue ring, and the usual order on natural numbers.",
+      "hypotheses": "The enclosing range restricts the modulus to integers greater than one through its natural representative. No invertibility hypothesis is imposed on the coefficients.",
+      "nonvacuity": "The deterministic map on adjacent residue pairs over any allowed modulus has a repeated state, which yields a positive tail period. The set of positive tail periods has a least element.",
+      "quantifiers": "A period has at least one natural start, with a congruence at every index from that start onward. Minimality compares every positive eventual period.",
+      "scope_and_credit": "Printed page one specifies a shortest period. Printed page fifteen explicitly treats eventual periodicity in defining the order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The start is included and the index one period later is excluded. A block containing no zero residue yields an empty filtered set and count zero.",
+      "clause": "period-zero-count",
+      "conclusion": "The cardinality is the number of zero residues in the block. Advancing a valid start by one exchanges two indices separated by one period, which have the same residue.",
+      "definitions": "The finite half-open interval is filtered by residue equal to zero, which is equivalent to divisibility of the term by the modulus.",
+      "dependencies": "This clause uses the recurrence, the residue ring, filtering the finite interval, and its cardinality. Valid starts are provided by the preceding period definition.",
+      "hypotheses": "An allowed modulus is greater than one and the chosen start makes the least positive eventual period valid in the surrounding range predicate.",
+      "nonvacuity": "A permitted modulus always has a least eventual period and valid start. The count is consequently defined even for nonunit second coefficients.",
+      "quantifiers": "The counted indices are all natural numbers in one block at any valid start. The enclosing range admits a witness start for the least period.",
+      "scope_and_credit": "The count is the order defined on printed page one, with the zero convention for an eventual tail on printed page fifteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value zero is an ordinary member on the right. The modulus one and transient indices before the valid start are excluded from the count.",
+      "clause": "full-range-equality",
+      "conclusion": "The two inclusions express that every observed count belongs to the three-element set and every listed count is attained for the fixed pair.",
+      "definitions": "The left side is the set of actual zero counts in shortest eventual periods, while the right side lists exactly the three proposed natural numbers.",
+      "dependencies": "The equality depends on the integer recurrence, least eventual period, its valid start, and the filtered finite cardinality established in earlier clauses.",
+      "hypotheses": "The outer clause applies the printed coefficient conditions. Every modulus in the range is greater than one, with no restriction to invertible coefficients modulo that modulus.",
+      "nonvacuity": "There are permitted pairs and moduli, and a valid least-period block exists for each. The counterexample produces a value outside the proposed range.",
+      "quantifiers": "For each qualifying pair, membership in the range has an existential modulus, valid start, and least period. Set equality also supplies such witnesses for each specified count.",
+      "scope_and_credit": "The equality is the fifth clause of Benfield and Lippard. The later Trureturing theorem refutes its inclusion using a permissible modulus and supplies separate proof credit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ab9af85ad9dd1db9db43d3f68ea3c89c1d5dca5ebf209c550617ee5876f8e58b",
+  "repository": "lean4human/L4H-20261211-054942-7F1B-BenfieldLippardPisanoThreeValueRange",
+  "reviewer_operation": "site-review-1xMofugMfm2Y0JPqn6eAHWgZRMu1pz46Dz_em4gsLHk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed paper explicitly states the fifth clause as a range equality, after defining the recurrence and the zero-count convention. The audited clauses anchor the full coefficient scope, recurrence, minimum positive eventual period, counting block, and both directions of the range equality to the frozen files. The sixth clause concerns the remaining coefficient pairs, and Conjecture Five dot Four treats infinite fibers within that sixth clause. The separately cited Trureturing result refutes the inclusion on an invertible-modulus subclass. A counterexample in that subclass refutes the full printed equality.",
+  "source_digest": "8b92106cf440b6e5de772330836aff423df2cf93bf7d93e1c7145c7905b64964",
+  "target_id": "proposition"
+}
